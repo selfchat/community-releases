@@ -17,5 +17,5 @@ own server** shows what to paste on the server. The guide is
 Releases are built here from the selfchat-community source by
 [the release workflow](.github/workflows/release.yml). The mailbox
 server's downloads are in
-[selfchat/server-releases](https://github.com/selfchat/server-releases), and
+[selfchat/mailbox-server-releases](https://github.com/selfchat/mailbox-server-releases), and
 the app's in [selfchat/client-releases](https://github.com/selfchat/client-releases).
