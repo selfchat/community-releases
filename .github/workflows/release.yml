@@ -1,8 +1,8 @@
 name: Community release
 
-# The public download of selfchat-community (selfchat/community is private).
+# The public download of selfchat-community (selfchat/community-server is private).
 #
-# selfchat/community's release workflow pushes a community-vX.Y.Z tag here
+# selfchat/community-server's release workflow pushes a community-vX.Y.Z tag here
 # for each of its vX.Y.Z tags. That push starts this workflow, which builds
 # that version from source and publishes:
 #
@@ -18,7 +18,7 @@ name: Community release
 #
 # By hand: run this workflow with a tag (e.g. community-v0.1.0) to publish
 # that version again. To check the build without publishing anything, also
-# give source_ref (a branch or commit of selfchat/community).
+# give source_ref (a branch or commit of selfchat/community-server).
 
 on:
   push:
@@ -29,7 +29,7 @@ on:
         description: "Tag to publish, e.g. community-v0.1.0"
         required: true
       source_ref:
-        description: "Only build this branch or commit of selfchat/community, publishing nothing (a test)"
+        description: "Only build this branch or commit of selfchat/community-server, publishing nothing (a test)"
         required: false
         default: ""
 
@@ -61,7 +61,7 @@ jobs:
             echo "publish=false" >> "$GITHUB_OUTPUT"
             echo "Test build of $SOURCE_REF: nothing is published."
           else
-            # community-v0.1.0 here is v0.1.0 in selfchat/community.
+            # community-v0.1.0 here is v0.1.0 in selfchat/community-server.
             echo "ref=refs/tags/${TAG#community-}" >> "$GITHUB_OUTPUT"
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
@@ -89,7 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          repository: selfchat/community
+          repository: selfchat/community-server
           ref: ${{ needs.version.outputs.ref }}
           ssh-key: ${{ secrets.COMMUNITY_DEPLOY_KEY }}
           path: community
@@ -137,7 +137,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          repository: selfchat/community
+          repository: selfchat/community-server
           ref: ${{ needs.version.outputs.ref }}
           ssh-key: ${{ secrets.COMMUNITY_DEPLOY_KEY }}
           path: community
@@ -177,7 +177,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          repository: selfchat/community
+          repository: selfchat/community-server
           ref: ${{ needs.version.outputs.ref }}
           ssh-key: ${{ secrets.COMMUNITY_DEPLOY_KEY }}
           path: community
